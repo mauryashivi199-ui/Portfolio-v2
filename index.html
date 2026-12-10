@@ -13,7 +13,1142 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
 
   <!-- Portfolio Stylesheet -->
-  <link rel="stylesheet" href="style.css">
+  <style>/* ==========================================================================
+   Shivangi Maurya — Developer Portfolio Stylesheet
+   Modern dark purple & neon violet-blue glassmorphism theme for GitHub Pages
+   ========================================================================== */
+
+:root {
+  --bg: #0b0714;
+  --surface: rgba(20, 14, 38, 0.72);
+  --card: rgba(26, 19, 48, 0.76);
+  --card-high: rgba(36, 27, 66, 0.88);
+  --primary: #c084fc;
+  --on-primary: #1b0730;
+  --secondary: #38bdf8;
+  --on-secondary: #062238;
+  --accent: #e879f9;
+  --text: #f3eeff;
+  --muted: #b8aed4;
+  --border: rgba(192, 132, 252, 0.22);
+  --border-blue: rgba(56, 189, 248, 0.28);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Reset & Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-fade {
+  animation: pageFadeIn 0.55s ease-out both;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  vertical-align: middle;
+  font-size: 20px;
+}
+
+/* Top Scroll Progress Bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 100;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.7);
+  transition: width 0.08s linear;
+}
+
+/* Subtle Circuit Background */
+.bg-circuit {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.25;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(192, 132, 252, 0.14), transparent 40%),
+    radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.12), transparent 45%);
+}
+
+.container {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Sticky Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(11, 7, 20, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card);
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  color: var(--primary);
+  box-shadow: 0 0 14px rgba(192, 132, 252, 0.25);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary);
+}
+
+.nav-cta {
+  color: var(--secondary);
+}
+
+.nav-toggle {
+  display: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+/* Glassmorphism Card */
+.glass-card {
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1),
+              border-color 0.22s ease,
+              box-shadow 0.22s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(192, 132, 252, 0.65);
+  box-shadow: 0 0 30px rgba(192, 132, 252, 0.22);
+}
+
+/* Sections */
+.section {
+  padding: 56px 0;
+  position: relative;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.section-icon {
+  color: var(--secondary);
+  font-size: 26px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.lead-text {
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+
+.muted-text {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 0;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  padding-top: 40px;
+}
+
+#hero-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-card {
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(26, 19, 48, 0.85), rgba(16, 12, 32, 0.9));
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: var(--card-high);
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  margin: 0 0 16px;
+  font-family: var(--font-mono);
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.typing-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(11, 7, 20, 0.88);
+  border: 1px solid var(--border-blue);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  margin-bottom: 18px;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.14);
+}
+
+.prompt-char {
+  color: var(--secondary);
+  font-weight: 700;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  background: var(--primary);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.hero-subtitle {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 56ch;
+  margin: 0 0 28px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Buttons with Ripple / Shine */
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transition: left 0.45s ease;
+}
+
+.btn:hover::after {
+  left: 130%;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: 8px 18px;
+  font-size: 13px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 0 22px rgba(192, 132, 252, 0.4);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 30px rgba(192, 132, 252, 0.65);
+}
+
+.btn-secondary {
+  background: var(--card-high);
+  color: var(--text);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
+}
+
+.btn-secondary:hover {
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
+}
+
+/* Hero Profile Visual */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.avatar-orbit {
+  position: relative;
+  width: 290px;
+  height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circuit-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spinSlow 28s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.avatar-ring {
+  width: 236px;
+  height: 236px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, var(--primary), var(--accent), var(--secondary));
+  box-shadow: 0 0 38px rgba(192, 132, 252, 0.42), 0 0 56px rgba(56, 189, 248, 0.24);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 50%;
+  display: block;
+}
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+}
+
+.about-bio {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.highlight-item {
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.highlight-item h3 {
+  margin: 0 0 2px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+}
+
+.highlight-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.highlight-icon {
+  color: var(--primary);
+  font-size: 26px;
+}
+
+.icon-blue {
+  color: var(--secondary);
+}
+
+/* =========================================================
+   SKILLS
+   ========================================================= */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.skill-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-top h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--card-high);
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  color: var(--primary);
+}
+
+.chip-blue {
+  border-color: rgba(56, 189, 248, 0.35);
+  color: var(--secondary);
+}
+
+.skill-meter {
+  margin-top: auto;
+}
+
+.meter-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.meter-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.9s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.meter-blue {
+  background: linear-gradient(90deg, var(--secondary), var(--primary));
+}
+
+/* =========================================================
+   PROJECTS
+   ========================================================= */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.project-card {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.project-subtitle {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--secondary);
+  margin-top: 2px;
+}
+
+.project-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.tag {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--card-high);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.coming-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px dashed var(--border);
+}
+
+/* =========================================================
+   INTERNSHIPS TIMELINE
+   ========================================================= */
+.timeline {
+  list-style: none;
+  margin: 0 0 0 12px;
+  padding: 0 0 0 28px;
+  border-left: 2px solid rgba(192, 132, 252, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -36px;
+  top: 28px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.8);
+  border: 3px solid var(--bg);
+}
+
+.dot-blue {
+  background: var(--secondary);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+}
+
+.timeline-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* =========================================================
+   ACADEMICS & LOCKED RESULT MODAL
+   ========================================================= */
+.academics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.academic-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.academic-score {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(11, 7, 20, 0.72);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+}
+
+.score-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.score-detail {
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+.academic-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lock-modal-box {
+  max-width: 520px;
+  padding: 28px;
+}
+
+.lock-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.lock-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(192, 132, 252, 0.14);
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  color: var(--primary);
+  box-shadow: 0 0 22px rgba(192, 132, 252, 0.25);
+}
+
+.lock-gate h3,
+.unlocked-header h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+}
+
+.lock-form {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.lock-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: rgba(11, 7, 20, 0.85);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+
+.lock-form input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.24);
+}
+
+.lock-error {
+  margin: 0;
+  min-height: 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #f472b6;
+}
+
+.unlocked-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-right: 36px;
+}
+
+.marks-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.marks-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.marks-table th,
+.marks-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(192, 132, 252, 0.14);
+}
+
+.marks-table th {
+  background: rgba(11, 7, 20, 0.72);
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+.marks-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================================
+   CERTIFICATES & LIGHTBOX MODAL
+   ========================================================= */
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.cert-card {
+  padding: 14px;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cert-thumb-wrap {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: rgba(11, 7, 20, 0.8);
+}
+
+.cert-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.cert-card:hover .cert-thumb {
+  transform: scale(1.06);
+}
+
+.cert-meta h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cert-meta p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Lightbox Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(6, 4, 14, 0.86);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-content {
+  position: relative;
+  max-width: 900px;
+  width: 100%;
+  padding: 20px;
+  border-color: rgba(192, 132, 252, 0.6);
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.modal-img {
+  width: 100%;
+  max-height: 737px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.modal-caption {
+  padding-top: 14px;
+}
+
+.modal-caption h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+}
+
+.modal-caption p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =========================================================
+   RESUME BANNER & CONTACT
+   ========================================================= */
+.resume-banner {
+  padding: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.resume-banner .section-title {
+  margin-bottom: 8px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-link-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.contact-link-card h3 {
+  margin: 0 0 2px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+}
+
+.contact-link-card p {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.arrow-icon {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.contact-form {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(11, 7, 20, 0.78);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.2);
+}
+
+.form-status {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  margin-top: 32px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.footer-top {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* Scroll Reveal Animations */
+.reveal.is-visible .stagger-item {
+  animation: fadeUp 0.55s cubic-bezier(0.2, 0, 0, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 75ms);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0.9; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cert-card:hover,
+.contact-link-card:hover,
+.highlight-item:hover {
+  transform: translateY(-4px);
+}
+
+.chip {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.32);
+}
+
+@media (min-width: 681px) {
+  .projects-grid > .project-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .hero-card,
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .skills-grid,
+  .certs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-card { padding: 28px 20px; }
+  .skills-grid,
+  .projects-grid,
+  .certs-grid {
+    grid-template-columns: 1fr;
+  }
+  .nav-toggle { display: inline-flex; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: rgba(11, 7, 20, 0.96);
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-links.open { display: flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
 <body class="page-fade">
   <!-- Top Scroll Progress Bar -->
@@ -100,7 +1235,7 @@
               <circle cx="6" cy="160" r="4" fill="#c084fc"></circle>
             </svg>
             <div class="avatar-ring">
-              <img src="images/photo.jpg" alt="Portrait of Shivangi Maurya" class="avatar-img">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxbFVFeOSVoinbE2BMuZ7w_1L7Y_PYWnz93AvnlrPcSbk4RGrf3BCpcPN2EXNHPAY_ugNGVci1zWzclZjfexRcLJbgaGuHVvQUz3dG76CGGa7GI2yyYCWEsGnCWZ4MJHjUh3WGs1p5mvafHMsnFV-dSZ5qf_Nk2S4RDHmZ9oFnsln8OXs9h4ybA9HQYcTPtiZWkWJ-89cDiU0XQ7cbzHuA6cksbG8zJdgI-2gyEVFT3MFPOchBOkxTWb9y" alt="Portrait of Shivangi Maurya" class="avatar-img">
             </div>
           </div>
         </div>
@@ -615,7 +1750,7 @@
         <div class="certs-grid">
           <button type="button" class="glass-card cert-card stagger-item" data-cert-src="images/cert_aws_skillnexis.png" data-cert-title="Cloud Computing with AWS (6 Weeks Internship)" data-cert-issuer="Skill Nexis · Sep – Oct 2026">
             <div class="cert-thumb-wrap">
-              <img src="images/cert_aws_skillnexis.png" alt="Cloud Computing with AWS Certificate by Skill Nexis" class="cert-thumb">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYqdkhX4hNfDEQF8fR_avsbxETEJfWQJPIkEL3NjEjECP57SpaFifMulUFQWrtSNKdMs4Cxp1_Xe3VQPY8B2LOEoMVzbp6j4ohOjMXZkAP3si9p5FwbmLp7lDOkpNTiA64u7_tnkTkd5gU4uGBW_VA1rwngf0V5RpJiTjW0BrDwST_enlVp4-PUXzAcO9lJ1wMUUbCQxHSEU7f33SYY5iqxvpcifqOUGqzPfy5iMfJRjBJMNzHRGBIA3JEv4xE" alt="Cloud Computing with AWS Certificate by Skill Nexis" class="cert-thumb">
             </div>
             <div class="cert-meta">
               <h3>Cloud Computing with AWS</h3>
@@ -625,7 +1760,7 @@
 
           <button type="button" class="glass-card cert-card stagger-item" data-cert-src="images/cert_mcarbon.png" data-cert-title="DevOps Internship Certificate" data-cert-issuer="mCarbon Tech Innovation Pvt. Ltd. · Jun – Aug 2026">
             <div class="cert-thumb-wrap">
-              <img src="images/cert_mcarbon.png" alt="DevOps Internship Certificate from mCarbon Tech Innovation Pvt. Ltd." class="cert-thumb">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJARqUmE2i-SK-WH3xddGghL1FzeLtjQmfXDjZxJUa4POO8RZpUq4n0XFdplDPESgKuPxnSqMJstfe28UYMFZuGZtIU9m5gEQVEqq8saJlXsnWzc4N5kfxCeXNfBfwwjgw1TpPXRmiOiHIoUDCrh_pywPA15sNhpIwek7ICpEOrIoSEvy1Sq8TzZJdLuPATfC0b4Vg4baqKVWwiT2zmcN-eUZa6OsQSIGqoI9SyK0Yi5CcO_KX5A" alt="DevOps Internship Certificate from mCarbon Tech Innovation Pvt. Ltd." class="cert-thumb">
             </div>
             <div class="cert-meta">
               <h3>DevOps Internship</h3>
@@ -635,7 +1770,7 @@
 
           <button type="button" class="glass-card cert-card stagger-item" data-cert-src="images/cert_pearlthoughts.png" data-cert-title="Technical Writer Internship Certificate" data-cert-issuer="PearlThoughts · Sep – Oct 2026">
             <div class="cert-thumb-wrap">
-              <img src="images/cert_pearlthoughts.png" alt="Technical Writer Internship Certificate from PearlThoughts" class="cert-thumb">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUNUFLAdslYeSHY4qjt7uE50NURYt9J2Ru3c3jyQWqfLbwoiMJhPWBxRiG3-pIWpQ2XNi9PG_icaaKUQfhw579TlO668vyVaL3SBKmkOA0SgHD2NL7xmn66gJNORbFMCsWehQgdIorHCJTFTupwtjxkBAMUXjaG-OOm_BL2Mqvjj7WFEgdDFAhYsjZ3C7Z-LwuXPv5tULcyCtgXJiFD7Nfb-q7r73irXON3znVBJZijoE2-HYIsRoJ59cNW0c" alt="Technical Writer Internship Certificate from PearlThoughts" class="cert-thumb">
             </div>
             <div class="cert-meta">
               <h3>Technical Writer Internship</h3>
@@ -645,7 +1780,7 @@
 
           <button type="button" class="glass-card cert-card stagger-item" data-cert-src="images/cert_snowflake.png" data-cert-title="Snowflake World Tour Virtual" data-cert-issuer="Snowflake · Sep – Oct 2026">
             <div class="cert-thumb-wrap">
-              <img src="images/cert_snowflake.png" alt="Snowflake World Tour Virtual Certificate of Attendance" class="cert-thumb">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFTt5gsFC315o-ZDkhr8HXc38txPwbkLMnj1IQcv1ZKDHRdLaEeBP2dsHsjEgzH0Crx1uqjQstT276kHccGXxA0o9PrHj1NBwHSWFybqFWbqsxQtPUdAuajIkZVeoxdgIWLFKaS50ms0JTufgaSEEmKkNlUbgToKAbWpUcwpXrIk932jzZeT3oI6_uO_SmSlKQbaFA262oTk7pVZ-r697TkkOY3GF8vK2KS3ZTsMqcbFBc_rLjN3jj" alt="Snowflake World Tour Virtual Certificate of Attendance" class="cert-thumb">
             </div>
             <div class="cert-meta">
               <h3>Snowflake World Tour Virtual</h3>
@@ -655,7 +1790,7 @@
 
           <button type="button" class="glass-card cert-card stagger-item" data-cert-src="images/cert_tcs_ion.png" data-cert-title="TCS iON Career Edge — AI Foundation" data-cert-issuer="Tata Consultancy Services · Sep 2026">
             <div class="cert-thumb-wrap">
-              <img src="images/cert_tcs_ion.png" alt="TCS iON Career Edge AI Foundation Certificate" class="cert-thumb">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOkLkBzczlTFwZGTjurDrIODXEx0_FYC5DPqY7aSWcEs9WYOfsLU2_NhS-vkfm87Tz91wOLCb16iixW_DaI5QhMfbvHTZUtJMrjRBxJ5YypzTtkZKDhtoIWNw3s8597k6QmfjOoeDF0gXK-qvUoBecrJZFaqpQ6Zpzwt5wN9AxIqRxFotEJeySR8gjY_LJAqOCg1DgzZH302BWqD04UkY9v1GO80q-wEnRk7MVP8dfXbhmHfnc-w" alt="TCS iON Career Edge AI Foundation Certificate" class="cert-thumb">
             </div>
             <div class="cert-meta">
               <h3>TCS iON Career Edge — AI Foundation</h3>
@@ -665,7 +1800,7 @@
 
           <button type="button" class="glass-card cert-card stagger-item" data-cert-src="images/cert_sparkofest.png" data-cert-title="Spark-O-Fest 1.0 — Idea 2 Impact" data-cert-issuer="Lucknow Innovation Conclave">
             <div class="cert-thumb-wrap">
-              <img src="images/cert_sparkofest.png" alt="Spark-O-Fest 1.0 Idea 2 Impact Certificate" class="cert-thumb">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmtFKp5ZFoC_7juIuiRjuvujuMJZQJuTAxU_81Enh8ondGLfJ_dnBeUghpIK31TwMak7_jtgxEey2FKlocfGe2h_V542uxtMi5EQ4dtxTgx29ah62LM9GSC5yk8IH-k225J9ZkuKG286pLyD8AAZltS-DJk4L9dcxe1q77vGHSys8Upw4_-g0T18zejbUt_67AoeW0ns9G-PxBMvNCcsXEteaXdXh2DS4gaUvb32cmvlCoee1qcNKtoQ" alt="Spark-O-Fest 1.0 Idea 2 Impact Certificate" class="cert-thumb">
             </div>
             <div class="cert-meta">
               <h3>Spark-O-Fest 1.0 — Idea 2 Impact</h3>
@@ -675,7 +1810,7 @@
 
           <button type="button" class="glass-card cert-card stagger-item" data-cert-src="images/cert_softpro_workshop.png" data-cert-title="Design to Deploy — A Full Stack Web Journey" data-cert-issuer="Softpro India · AKTU Lucknow · 20 Nov 2025">
             <div class="cert-thumb-wrap">
-              <img src="images/cert_softpro_workshop.png" alt="Design to Deploy Full Stack Web Journey Workshop Certificate" class="cert-thumb">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCcIJEMwsg3PqHUxQR3n7CcWmJ9aWrxC9yXGysrcMLfsFzdJVq307pJxYh2GNemgKwSv0gkdettgtLewbXug2nL30sll97b45VF-BaXP3QyPTrSyNhiUE6bmTAZGUsYFIWlet51uJyrBAmSBHathqK2TBAbd3s2EFmAnTl3o9Io7ijyhdUG_c0JxjWsJjtL5YBSpp1m9uPlOZ2ukrCg4SQYsBK3F9QF94PS2tCUv-mjBiAXeJEqwdO-W3NmPeBCH2Y" alt="Design to Deploy Full Stack Web Journey Workshop Certificate" class="cert-thumb">
             </div>
             <div class="cert-meta">
               <h3>Design to Deploy — Full Stack Web</h3>
@@ -685,7 +1820,7 @@
 
           <button type="button" class="glass-card cert-card stagger-item" data-cert-src="images/cert_itvedant_powerbi.png" data-cert-title="Power BI &amp; Data Analytics Certification" data-cert-issuer="ITVedant Institute, Lucknow">
             <div class="cert-thumb-wrap">
-              <img src="images/cert_itvedant_powerbi.png" alt="Power BI and Data Analytics Certification at ITVedant Lucknow" class="cert-thumb">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCfzlb0tlNxFclu0evBjuoLCNjuIjm7khhYTg72ombNg46mTe3QuEXnWgq1hgxTMqcc0Ja-LxG9_afrOdK4CvAlEmdj832-UnBnSXxj2wZSBU7aOfDaS2c0XVznjIOgnsarIvgtMRgEfhS981KKSoeEuNfqsdMipzXLkskiH5RxxkLuYWLpPkISoRN3PaVlwijZ4sK_RSKdaaN5Em3s6zKFmn6k1CruJR7X8d-nB1kg-0rOWSkp0wvIY4XEPP2LjIA" alt="Power BI and Data Analytics Certification at ITVedant Lucknow" class="cert-thumb">
             </div>
             <div class="cert-meta">
               <h3>Power BI &amp; Data Analytics</h3>
@@ -851,7 +1986,364 @@
   </div>
 
   <!-- Portfolio Script -->
-  <script src="script.js"></script>
+  <script>/* ==========================================================================
+   Shivangi Maurya — Portfolio Interactivity & Smooth 60fps Animations
+   Vanilla JS only, zero external dependencies, respects prefers-reduced-motion
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ------------------------------------------------------------------------
+     1. Scroll Progress Bar & Active Navigation Highlight
+     ------------------------------------------------------------------------ */
+  const progressBar = document.getElementById('scroll-progress');
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const sections = Array.from(document.querySelectorAll('main section[id]'));
+
+  function updateScrollUI() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && docHeight > 0) {
+      progressBar.style.width = Math.min(100, (scrollTop / docHeight) * 100) + '%';
+    }
+
+    let currentId = '';
+    sections.forEach(function (sec) {
+      if (scrollTop >= sec.offsetTop - 140) {
+        currentId = sec.id;
+      }
+    });
+
+    navLinks.forEach(function (link) {
+      const href = link.getAttribute('href');
+      link.classList.toggle('active', href === '#' + currentId);
+    });
+  }
+
+  window.addEventListener('scroll', updateScrollUI, { passive: true });
+  updateScrollUI();
+
+  /* ------------------------------------------------------------------------
+     2. Mobile Navigation Toggle
+     ------------------------------------------------------------------------ */
+  const navToggle = document.getElementById('nav-toggle');
+  const navMenu = document.getElementById('nav-links');
+
+  if (navToggle && navMenu) {
+    navToggle.addEventListener('click', function () {
+      const isOpen = navMenu.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        navMenu.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Typing Animation for Hero Tagline
+     ------------------------------------------------------------------------ */
+  const typingEl = document.getElementById('typing-text');
+  if (typingEl && !prefersReducedMotion) {
+    const fullText = typingEl.getAttribute('data-text') || typingEl.textContent.trim();
+    let index = 0;
+    typingEl.textContent = '';
+
+    function typeNext() {
+      if (index <= fullText.length) {
+        typingEl.textContent = fullText.slice(0, index);
+        index += 1;
+        window.setTimeout(typeNext, 32);
+      }
+    }
+    typeNext();
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Scroll Reveal & Skill Progress Bar Animation (IntersectionObserver)
+     ------------------------------------------------------------------------ */
+  const revealSections = document.querySelectorAll('.reveal');
+  const meterFills = document.querySelectorAll('.meter-fill');
+
+  revealSections.forEach(function (sec) {
+    sec.querySelectorAll('.stagger-item').forEach(function (item, idx) {
+      item.style.setProperty('--stagger', String(idx));
+    });
+  });
+
+  function animateMetersIn(container) {
+    container.querySelectorAll('.meter-fill').forEach(function (bar) {
+      const target = bar.getAttribute('data-width');
+      if (target) bar.style.width = target;
+    });
+  }
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealSections.forEach(function (sec) { sec.classList.add('is-visible'); });
+    meterFills.forEach(function (bar) {
+      bar.style.width = bar.getAttribute('data-width') || '85%';
+    });
+  } else {
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            animateMetersIn(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealSections.forEach(function (sec) { observer.observe(sec); });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Subtle 3D Card Tilt on Hover
+     ------------------------------------------------------------------------ */
+  if (!prefersReducedMotion) {
+    document.querySelectorAll('.tilt-card').forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform =
+          'perspective(800px) rotateX(' + (-y * 4).toFixed(2) + 'deg) rotateY(' + (x * 4).toFixed(2) + 'deg) translateY(-4px)';
+      });
+
+      card.addEventListener('mouseleave', function () {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Floating Particles in Hero Background
+     ------------------------------------------------------------------------ */
+  const canvas = document.getElementById('hero-particles');
+  if (canvas && !prefersReducedMotion) {
+    const ctx = canvas.getContext('2d');
+    const particles = [];
+    const count = 28;
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.8,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        color: i % 2 === 0 ? 'rgba(192, 132, 252, 0.45)' : 'rgba(56, 189, 248, 0.4)'
+      });
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(function (p) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      });
+      window.requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Certificate Lightbox Modal (Click + Esc + Backdrop Close)
+     ------------------------------------------------------------------------ */
+  const modal = document.getElementById('cert-modal');
+  const modalImg = document.getElementById('modal-img');
+  const modalTitle = document.getElementById('modal-title');
+  const modalIssuer = document.getElementById('modal-issuer');
+  const modalClose = document.getElementById('modal-close');
+
+  function openModal(src, title, issuer) {
+    if (!modal) return;
+    modalImg.src = src;
+    modalImg.alt = title;
+    modalTitle.textContent = title;
+    modalIssuer.textContent = issuer;
+    modal.hidden = false;
+    if (modalClose) modalClose.focus();
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.hidden = true;
+    modalImg.src = '';
+  }
+
+  document.querySelectorAll('.cert-card').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openModal(
+        btn.getAttribute('data-cert-src'),
+        btn.getAttribute('data-cert-title'),
+        btn.getAttribute('data-cert-issuer')
+      );
+    });
+  });
+
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal && !modal.hidden) {
+      closeModal();
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     8. Static Contact Form Feedback
+     ------------------------------------------------------------------------ */
+  const contactForm = document.getElementById('contact-form');
+  const formStatus = document.getElementById('form-status');
+
+  if (contactForm && formStatus) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!contactForm.checkValidity()) {
+        formStatus.textContent = 'Please fill in your name, valid email, and message.';
+        return;
+      }
+      formStatus.textContent = 'Thanks for reaching out! Use the email link to send directly.';
+      contactForm.reset();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Locked Academic Result Modal (PIN Protected)
+     ------------------------------------------------------------------------ */
+  const RESULT_PIN = '2027';
+  const ACADEMIC_RESULTS = {
+    '12th': {
+      title: 'Class XII — Intermediate (2023)',
+      meta: 'UP Board · M Islamia Girls Inter College, Ayodhya · 320 / 500 (First Division)',
+      rows: [
+        ['General Hindi', '83 / 100', 'Distinction'],
+        ['English', '80 / 100', 'Distinction'],
+        ['Mathematics', '33 / 100', 'Passed'],
+        ['Physics', '53 / 100', 'Passed'],
+        ['Chemistry', '71 / 100', 'Passed'],
+        ['Moral, Yoga, Sports & P.Ed.', '95 / 100', 'Grade A']
+      ]
+    },
+    '10th': {
+      title: 'Class X — High School (2021)',
+      meta: 'UP Board · M Islamia Girls Inter College, Ayodhya · 431 / 600 (71.8%)',
+      rows: [
+        ['Hindi', '66 / 100', 'B2'],
+        ['English', '64 / 100', 'B2'],
+        ['Mathematics', '66 / 100', 'B2'],
+        ['Science', '63 / 100', 'B2'],
+        ['Social Science', '78 / 100', 'B1'],
+        ['Drawing', '94 / 100', 'A1']
+      ]
+    }
+  };
+
+  const lockModal = document.getElementById('result-lock-modal');
+  const lockClose = document.getElementById('lock-modal-close');
+  const lockGate = document.getElementById('lock-gate');
+  const lockForm = document.getElementById('lock-form');
+  const lockPinInput = document.getElementById('lock-pin-input');
+  const lockError = document.getElementById('lock-error');
+  const lockUnlockedView = document.getElementById('lock-unlocked-view');
+  const unlockedTitle = document.getElementById('unlocked-title');
+  const unlockedMeta = document.getElementById('unlocked-meta');
+  const unlockedRows = document.getElementById('unlocked-rows');
+  let activeResultId = null;
+
+  function openLockModal(resultId) {
+    if (!lockModal || !ACADEMIC_RESULTS[resultId]) return;
+    activeResultId = resultId;
+    lockGate.hidden = false;
+    lockUnlockedView.hidden = true;
+    lockError.textContent = '';
+    lockPinInput.value = '';
+    lockModal.hidden = false;
+    lockPinInput.focus();
+  }
+
+  function closeLockModal() {
+    if (!lockModal) return;
+    lockModal.hidden = true;
+    lockPinInput.value = '';
+    lockError.textContent = '';
+    activeResultId = null;
+  }
+
+  document.querySelectorAll('.lock-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openLockModal(btn.getAttribute('data-result-id'));
+    });
+  });
+
+  if (lockForm) {
+    lockForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const entered = lockPinInput.value.trim();
+      if (entered !== RESULT_PIN) {
+        lockError.textContent = 'Incorrect PIN. Please try again.';
+        lockPinInput.focus();
+        return;
+      }
+      const data = ACADEMIC_RESULTS[activeResultId];
+      if (!data) return;
+      unlockedTitle.textContent = data.title;
+      unlockedMeta.textContent = data.meta;
+      unlockedRows.innerHTML = '';
+      data.rows.forEach(function (row) {
+        const tr = document.createElement('tr');
+        row.forEach(function (cell) {
+          const td = document.createElement('td');
+          td.textContent = cell;
+          tr.appendChild(td);
+        });
+        unlockedRows.appendChild(tr);
+      });
+      lockGate.hidden = true;
+      lockUnlockedView.hidden = false;
+    });
+  }
+
+  if (lockClose) lockClose.addEventListener('click', closeLockModal);
+  if (lockModal) {
+    lockModal.addEventListener('click', function (e) {
+      if (e.target === lockModal) closeLockModal();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lockModal && !lockModal.hidden) {
+      closeLockModal();
+    }
+  });
+})();
+</script>
 
 
 </body></html>
